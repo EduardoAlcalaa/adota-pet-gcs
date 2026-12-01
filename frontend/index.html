@@ -78,7 +78,7 @@
       <label>Nome do pet<input name="name" required maxlength="60" placeholder="Ex.: Mel" /></label>
       <div class="form-row"><label>Espécie<select name="species" required><option value="cao">Cachorro</option><option value="gato">Gato</option><option value="outro">Outro</option></select></label><label>Idade (anos)<input type="number" name="age" required min="0" max="30" value="1" /></label></div>
       <label>Cidade<input name="city" required maxlength="60" placeholder="Ex.: Joinville" /></label>
-      <label>Descrição<textarea name="description" rows="3" required maxlength="250" placeholder="Conte um pouco sobre o pet..."></textarea></label>
+      <label>Descrição<textarea name="description" rows="3" required minlength="10" maxlength="250" title="Escreva pelo menos 10 caracteres sobre o pet." placeholder="Conte um pouco sobre o pet (mínimo 10 caracteres)..."></textarea></label>
       <p class="form-error" id="registerError" role="alert"></p><button class="btn btn-primary full-width" type="submit">Salvar cadastro <span aria-hidden="true">→</span></button>
     </form></dialog>
 
