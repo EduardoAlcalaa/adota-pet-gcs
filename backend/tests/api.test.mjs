@@ -55,6 +55,19 @@ test('recusa cadastro inválido e ID inexistente', async (t) => {
   assert.equal(inexistente.status, 404);
 });
 
+test('recusa descrição com menos de 10 caracteres e aceita descrição válida', async (t) => {
+  const { base } = await preparar(t);
+  const pet = { name: 'Mel', species: 'cao', age: 2, city: 'Joinville' };
+  const curta = await fetch(`${base}/api/pets`, post({ ...pet, description: 'Fofa' }));
+  assert.equal(curta.status, 400);
+  assert.match((await curta.json()).error, /Descrição deve ter entre 10 e 250 caracteres/);
+  const comEspacos = await fetch(`${base}/api/pets`, post({ ...pet, description: '   Fofa    ' }));
+  assert.equal(comEspacos.status, 400);
+  const valida = await fetch(`${base}/api/pets`, post({ ...pet, description: 'Dócil e brincalhona' }));
+  assert.equal(valida.status, 201);
+  const limite = await fetch(`${base}/api/pets`, post({ ...pet, description: '1234567890' }));
+  assert.equal(limite.status, 201);
+});
 
 test('filtra pets por espécie e situação e rejeita filtros inválidos', async (t) => {
   const { base } = await preparar(t);
