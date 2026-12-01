@@ -21,9 +21,9 @@ const responder = (res, status, dados) => {
   res.end(JSON.stringify(dados));
 };
 
-function campoTexto(valor, nome, limite = 120) {
-  if (typeof valor !== 'string' || !valor.trim() || valor.trim().length > limite) {
-    throw new ErroHttp(400, `${nome} deve ter entre 1 e ${limite} caracteres.`);
+function campoTexto(valor, nome, limite = 120, minimo = 1) {
+  if (typeof valor !== 'string' || valor.trim().length < minimo || valor.trim().length > limite) {
+    throw new ErroHttp(400, `${nome} deve ter entre ${minimo} e ${limite} caracteres.`);
   }
   return valor.trim();
 }
@@ -55,7 +55,8 @@ function validarNovoPet(dados) {
     id: randomUUID(),
     name: campoTexto(dados.name, 'Nome', 60), species, age,
     city: campoTexto(dados.city, 'Cidade', 60),
-    description: campoTexto(dados.description, 'Descrição', 250),
+    // Descrições curtas (ex.: "Fofa") não ajudam o adotante a conhecer o animal (issue #4).
+    description: campoTexto(dados.description, 'Descrição', 250, 10),
     color: ({ cao: 'peach', gato: 'lavender', outro: 'mint' })[species],
     status: 'disponivel', createdAt: new Date().toISOString()
   };
